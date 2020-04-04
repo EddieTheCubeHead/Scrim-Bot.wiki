@@ -116,7 +116,7 @@ If "/teams pickup" has been used, the captains can use 'pick' and mention the pl
 
 Aliases 'odds'
 
-Full formatting: '**odds**'
+Full formatting: '**predict**'
 
 Gives the estimated winrate for the team more likely to win. See category 'Integrated matchmaking and statistics' for more information on how the winrate is estimated.
 
