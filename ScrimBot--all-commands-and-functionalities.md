@@ -1,8 +1,8 @@
 # Introduction
 
-This is the full list of commands for the ScrimBot. The list is last updated in version dev 1.1.0, on the first of april 2020.
+This is the full list of commands for the ScrimBot. The list is last updated in version dev 1.1.0, on the sixth of april 2020.
 
-To avoid confusion, all command text, prefixes, etx. are enclosed in single quotes and the constant part of the command is bolded. Prefix is omitted as the bot will support server-specific prefixes in release 1.1.0, but as of the writing of this wiki the bot only supports one prefix. The currently supported prefix and the future default prefix is '**/**' (slash). Required arguments are plain text and possible arguments are indicated with italics. This means that '**help** _command_' signifies the command 'help' having an optional argument that specifies a command to get help from. On the other hand '**winner** team' means the command 'winner' **must** have the winning team specified as an argument. Literal examples start with a slash and are all plain text, as well as being enclosed in double quotes instead of single quotes.
+To avoid confusion, all command text, prefixes, etx. are enclosed in single quotes and the constant part of the command is bolded. Prefix is omitted as the bot supports server-specific prefixes. The default prefix is '**/**' (slash). Required arguments are plain text and possible arguments are indicated with italics. This means that '**help** _command_' signifies the command 'help' having an optional argument that specifies a command to get help from. On the other hand '**winner** team' means the command 'winner' **must** have the winning team specified as an argument. Literal examples start with a slash and are all plain text, as well as being enclosed in double quotes instead of single quotes, for example "/scrim dota"
 
 All command breakdowns follow the same format. Commands are divided into categories and every category has a variable number of commands in it. All categories start with some info about that functionality group of the bot. After that all commands under the category are listed. In the list the command is first written on the header, aliases are on the first line after the header and the whole formatting is the second line after the header. After that all the arguments are broken down and the arguments that take a finite amount of data have all possible variations of the argument listed, along with the most common aliases. A good rule of thumb about aliases in the bot is that everything that doesn't conflict with something else and that has a finite set of arguments has a one-letter alias. Last is a verbal breakdown of the command, its uses, restrictions, fringe cases, etc.
 
@@ -39,7 +39,15 @@ Arguments:
 * game - Takes in a game from the integrated list of games. Refer to 'help' to see how you can get all the games and aliases.
 * dont_delete - Mainly for development, definitely a placeholder, but if anything at all is given as the second argument, the bot will not automatically delete the scrim even after inactivity. Will be replaced with a more robust system in the future.
 
-The 'scrim' command is the most important functionality of the bot. It setups a scrim of the specified game on the channel it was called on, if the channel fills the requirements and no other scrims are in effect.
+The 'scrim' command is the most important functionality of the bot. It setups a scrim of the specified game on the channel it was called on, if the channel fills the requirements and no other scrims are in effect. Note that if the integrated role system is setup on the server, this can also automatically ping all members that have the role corresponding to the spesified game. This behavior can be configured with '/settings ping_created_scrims'. See the 'settings' -category for more information.
+
+## ping
+
+No aliases
+
+Full formatting: '**ping**'
+
+If the server has setup the integrated role system this pings all players that have the role corresponding to the scrim's game. Only usable every 180 seconds in the same channel.
 
 ## lock
 
@@ -141,7 +149,7 @@ Arguments:
 * team - The team that won the scrim. Must be one of the following: "team1", "t1", "1", "team2", "t2", "2".
 * update_elo - Defaults to "True". If not "True", elo-ratings and statistics will not be updated for players.
 
-A command to declare a winner and end the stream. If update_elo is left to default value will also update elo-ratings and other statistics for all participating players. See category 'Integrated matchmaking and statistics' for more information on the different statistics.
+A command to declare a winner and end the scrim. If update_elo is left to default value will also update elo-ratings and other statistics for all participating players. See category 'Integrated matchmaking and statistics' for more information on the different statistics.
 
 ## terminate
 
@@ -167,7 +175,7 @@ While traditional elo-rating has the rating change be directly proportional to t
 
 **About leaderboards and cross-server -use**
 
-The bot can construct leaderboards for a server's members. To see syntax for this see 'leaderboard'. By default a leaderboard shows the 25 highest scorers. This can be modified with arguments and the server default and max lengths should be modifiable in release 1.1.0. It must be noted that player ratings are not unique to a server, instead all users have one rating and same stats being updated on all the servers. This means some standardization while assigning ratings should be kept in mind. For more info on that, see the next segment, 'For admins'.
+The bot can construct leaderboards for a server's members. To see syntax for this see 'leaderboard'. By default a leaderboard shows the 25 highest scorers. This can be modified with arguments and the server default and max lengths are modifiable with '/settings'. It must be noted that player ratings are not unique to a server, instead all users have one rating and same stats being updated on all the servers. This means some standardization while assigning ratings should be kept in mind. For more info on that, see the next segment, 'For admins'.
 
 **For admins**
 
@@ -175,7 +183,7 @@ It is recommended that you assign custom elo values to players based on some cri
 
 While there aren't any ways to bulk assign or automate ratings at the moment, one method is in the idea stage and might see light of day in the future. For case-by-case assigning, see the command 'elo'.
 
-Based on my own experience, leaderboard -commands can consume a lot of space. I recommend setting up a specific text channel to be used for them. In release 1.1.0 it should be possible to change default length of a leaderboard and max length of a leaderboard. These should be tweaked according to the number of users on the server.
+Based on my own experience, leaderboard -commands can consume a lot of space. I recommend setting up a specific text channel to be used for them. It is possible to change default length of a leaderboard and max length of a leaderboard. These should be tweaked according to the number of users on the server.
 
 ## leaderboard
 
@@ -186,7 +194,7 @@ Full formatting: '**leaderboard** game _stat length_'
 Arguments:
 * game - Takes in a game from the integrated list of games. Refer to 'help' to see how you can get all the games and aliases.
 * stat - Decides which statistic for the game should be shown. Defaults to 'elo'. Other choices include 'wins', 'losses', 'winloss', 'games' and 'plusminus' (alias '+-'). All the stats should be self-explanatory.
-* lengths - Decides the length of the leaderboard, cuts off after the specified length. Defaults to None - which turns into the server default length. If the server has not setup settings, defaults to 25
+* length - Decides the length of the leaderboard, cuts off after the specified length. Defaults to None - which turns into the server default length. If the server has not setup settings, defaults to 25
 
 Leaderboard displays the specified amount of players' specified stat for the specified game, sorted from highest to lowest. To display all players (or at least the specified max value), use 0 as the length argument.
 
@@ -202,6 +210,103 @@ Arguments:
 * rating - The numerical value to be assigned as the rating. Takes values between 0 and 4000, defaults to 1800.
 
 Use this command to assign custom elo values to players. Only usable by admins.
+
+# Settings
+
+**General information**
+
+The bot supports server-specific settings such as custom prefixes and blacklisting unwanted games. Server bot admins can access a list of all these settings with '**settings**' and change them with '**settings** setting value'.
+
+**Permission classes**
+* **Global bot admin**: Can access all commands, including commands intended only for development and global management. Not addressable through commands.
+* **Server bot admin**: Can access all server-specific commands, including changing settings, terminating scrims etc. By default all users that have admin permissions on a server are granted this role, but this behavior can be changed with settings. Guild owner always has this permission level.
+* **Server bot moderator**: Can setup scrims even if server has enabled checking for special permissions when setting up scrim. No other special permissions.
+
+## settings
+
+No aliases
+
+Full formatting: '**settings** _subcommand_'
+
+Command group for changing bot settings on the server. Leaving the subcommand open ("/settings") will list all settings and their value. None of the subcommands have aliases at the moment. All subcommands are as follows:
+
+### leaderboard_default
+
+Full formatting: '**settings leaderboard_default** value'
+
+Set the default length of printed leaderboards on the server. Value should be a positive whole number, default value is 25.
+
+### leaderboard_max
+
+Full formatting: '**settings leaderboard_max** value'
+
+Set the maximum allowed length of printed leaderboards on the server. Value should be a positive whole number, default value is 100.
+
+### delete_timer_scrims
+
+Full formatting: '**settings delete_timer_scrims** value'
+
+Set the time it takes for idle scrims to be deleted. Value should be a positive whole number, default value is 20.
+
+### scrim_permissions
+
+Full formatting: '**settings scrim_permissions** value'
+
+Declare whether setting up scrims on the server should take moderator or higher permissions. Value should be a boolean, default false.
+
+### guild_bot_admin
+
+Full formatting: '**settings guild_bot_admin** value'
+
+Declare whether users with administrator permissions on the server should also have administrator permissions for the bot. Value should be a boolean, default true.
+
+### delete_idle_scrims
+
+Full formatting: '**settings delete_idle_scrims** value'
+
+Declare whether scrims that are idle for too long should be deleted. Value should be a boolean, default true.
+
+### scrim_delete_messages
+
+Full formatting: '**settings scrim_delete_messages** value'
+
+Declare  whether messages should be deleted on channels with active scrims. Value should be a boolean, default true.
+
+### games_is_whitelist
+
+Full formatting: '**settings games_is_whitelist** value'
+
+Declare whether the server has a whitelist (true) or blacklist (false). Value should be a boolean, default false.
+
+### ping_created_scrim
+
+Full formatting: '**settings ping_created_scrim** value'
+
+Declare whether to ping the role corresponding with the scrim's game upon scrim creation. Value should be a boolean, default false.
+
+### prefix
+
+Full formatting: '**settings prefix** prefix'
+
+Give a custom prefix. It is recommended to use special characters and stick to short prefixes for ease of use, preferably one or two characters. Default '/'.
+
+### admin
+
+Full formatting '**settings admin** operation _members_'
+
+Use operations 'add', 'remove' and 'clear' to manage the admins of the server. Add and remove take many users at a time if needed. Most forms of user specification are supported, but mentions are recommended. Clear doesn't take additional arguments.
+
+### moderator
+
+Full formatting '**settings moderator** operation _members_'
+
+Use operations 'add', 'remove' and 'clear' to manage the moderators of the server. Add and remove take many users at a time if needed. Most forms of user specification are supported, but mentions are recommended. Clear doesn't take additional arguments.
+
+### gamelist
+
+Full formatting: '**settings gamelist** operation _game_'
+
+Use operations 'add', 'remove' and 'clear' to manage the game white/blacklist. Add and remove both take one game, aliases are supported. Clear doesn't take additional arguments.
 
 # Other functionalities and commands
 
